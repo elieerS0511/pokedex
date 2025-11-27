@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_poke_connector_form" model="ir.ui.view">
+        <field name="name">poke.connector.form</field>
+        <field name="model">poke.connector</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_get_pokemon" 
+                            string="Sincronizar con PokéAPI" 
+                            type="object" 
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Ej: Charizard"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="poke_id"/>
+                            <field name="height"/>
+                            <field name="weight"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_poke_connector_tree" model="ir.ui.view">
+        <field name="name">poke.connector.tree</field>
+        <field name="model">poke.connector</field>
+        <field name="arch" type="xml">
+            <list> <field name="poke_id"/>
+                <field name="name"/>
+                <field name="height"/>
+                <field name="weight"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_poke_connector" model="ir.actions.act_window">
+        <field name="name">Pokedex</field>
+        <field name="res_model">poke.connector</field>
+        <field name="view_mode">list,form</field> </record>
+
+    <menuitem id="menu_poke_root" name="PokéAPI" sequence="10"/>
+    <menuitem id="menu_poke_connector" 
+              parent="menu_poke_root" 
+              name="Pokémon List" 
+              action="action_poke_connector"/>
+</odoo>
