@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Acción del reporte -->
+        <record id="action_report_pokemon" model="ir.actions.report">
+            <field name="name">Ficha de Pokémon</field>
+            <field name="model">poke.connector</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">pokedex.report_pokemon_template</field>
+            <field name="report_file">pokedex.report_pokemon_template</field>
+            <field name="binding_model_id" eval="False"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Plantilla QWeb para el reporte -->
+        <template id="report_pokemon_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="oe_structure"/>
+
+                            <!-- Título -->
+                            <h1><span t-field="o.name"/></h1>
+
+                            <!-- Contenido del reporte -->
+                            <div class="row mt32 mb32">
+                                <div class="col-6">
+                                    <img t-if="o.image_1920" t-att-src="image_data_uri(o.image_1920)" style="max-height: 400px;"/>
+                                </div>
+                                <div class="col-6">
+                                    <h3>Estadísticas</h3>
+                                    <p>
+                                        <strong>ID Pokédex:</strong> <span t-field="o.poke_id"/><br/>
+                                        <strong>Altura:</strong> <span t-field="o.height"/> dm<br/>
+                                        <strong>Peso:</strong> <span t-field="o.weight"/> hg<br/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

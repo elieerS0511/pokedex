@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Este registro crea manualmente la entrada del modelo en la base de datos (ir.model)
+            para asegurar que exista antes de que se cargue el archivo de seguridad.
+            Esto resuelve el error de "ID externo no encontrado".
+        -->
+        <record id="model_poke_connector" model="ir.model">
+            <field name="name">Datos de Pokémon</field>
+            <field name="model">poke.connector</field>
+            <field name="state">base</field>
+            <field name="transient">False</field>
+        </record>
+    </data>
+</odoo>
