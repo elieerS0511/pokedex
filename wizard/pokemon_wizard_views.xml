@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista del formulario para el Wizard -->
+    <record id="view_pokedex_pokemon_wizard_form" model="ir.ui.view">
+        <field name="name">pokedex.pokemon.wizard.form</field>
+        <field name="model">pokedex.pokemon.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="pokemon_name"/>
+                </group>
+                <footer>
+                    <button name="action_search_pokemon" string="Buscar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de ventana para abrir el Wizard -->
+    <record id="action_open_pokedex_wizard" model="ir.actions.act_window">
+        <field name="name">Buscar Pokémon</field>
+        <field name="res_model">pokedex.pokemon.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú principal -->
+    <menuitem id="menu_pokedex_root" name="Pokédex" sequence="10"/>
+
+    <!-- Submenú para lanzar el wizard -->
+    <menuitem id="menu_pokedex_search"
+              parent="menu_pokedex_root"
+              name="Buscar Pokémon"
+              action="action_open_pokedex_wizard"
+              sequence="10"/>
+</odoo>

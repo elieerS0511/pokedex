@@ -1,2 +1,2 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_poke_connector,poke.connector,model_poke_connector,base.group_user,1,1,1,1
+access_poke_connector_user,access_poke_connector_user,model_poke_connector,base.group_user,1,1,1,1

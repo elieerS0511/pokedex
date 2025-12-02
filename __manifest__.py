@@ -8,9 +8,11 @@
     'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
-        'views/pokemon_views.xml',
+        'wizard/pokemon_wizard_views.xml',
+        'report/pokemon_report.xml',
     ],
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
+    'external_dependencies': {'python': ['requests']},
 }
