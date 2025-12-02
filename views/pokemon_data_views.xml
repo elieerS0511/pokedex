@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--
+            Esta vista no es visible para los usuarios.
+            Su único propósito es forzar el registro del modelo 'poke.connector'
+            antes de que se cargue el archivo de seguridad.
+        -->
+        <record id="view_poke_connector_form_internal" model="ir.ui.view">
+            <field name="name">poke.connector.form.internal</field>
+            <field name="model">poke.connector</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
